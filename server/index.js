@@ -200,8 +200,9 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: "Something went wrong." });
 });
 
-app.listen(PORT, "127.0.0.1", () => {
-  console.log(`Shivjagga API on http://127.0.0.1:${PORT}`);
+const HOST = process.env.HOST || "127.0.0.1";
+app.listen(PORT, HOST, () => {
+  console.log(`Shivjagga API on http://${HOST}:${PORT}`);
 });
 
 function requireAdmin(req, res, next) {

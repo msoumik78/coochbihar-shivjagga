@@ -19,3 +19,5 @@ The public pages are Bengali only. দান currently says the offering will op
 ## On the Contabo server
 
 Run `node server/index.js` under systemd, bound to localhost. Point the existing Nginx site at `public/`, proxy `/api/` to the Node port, and alias `/media/` to `data/uploads/`. Set `client_max_body_size 12m;` and `COOKIE_SECURE=1` once HTTPS is on.
+
+scp root@161.97.167.226:/root/production-app-setup/nginx/nginx.conf ~/Downloads/

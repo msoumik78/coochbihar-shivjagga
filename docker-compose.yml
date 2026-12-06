@@ -1,0 +1,135 @@
+version: '3.9'
+
+services:
+
+  # ── nginx ────────────────────────────────────────────────────────────────────
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: geotrip-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - photo-storage:/var/geotrip/photos:ro
+      - ./kashmir-photos:/var/geotrip/kashmir:ro
+      - /etc/nginx/.htpasswd:/etc/nginx/.htpasswd:ro
+      - /var/www/certbot:/var/www/certbot:ro
+      - /var/www/esspromtech/esspromtech-webpage:/var/www/esspromtech/esspromtech-webpage:ro
+      - /root/coochbihar-shivjagya/coochbihar-shivjagga/public:/var/www/shivjagga/public:ro
+      - /root/coochbihar-shivjagya/coochbihar-shivjagga/data/uploads:/var/www/shivjagga/data/uploads:ro      
+    depends_on:
+      - frontend
+      - backend-1
+    networks:
+      - geotrip-net
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+
+  # ── Next.js frontend ──────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend/travel-agency
+      dockerfile: Dockerfile
+    container_name: geotrip-frontend
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=https://geogotravel.com/api/1   # fixed domain
+      - NODE_ENV=production
+    expose:
+      - "3000"
+    networks:
+      - geotrip-net
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+
+  # ── Express.js backend ────────────────────────────────────────────────────────
+  backend-1:
+    build:
+      context: ./backend/geogo-backend-expressjs
+      dockerfile: Dockerfile
+    container_name: geotrip-backend-expressjs-1
+    environment:
+      - MONGODB_URI=mongodb://mongodb_container:27017
+      - DB_NAME=institution-service                              # fixed — was institution-service
+      - PORT=8040
+      - JWT_SECRET=Joyshree-Mahakalbaba-om-nomo-shivaya-har-har-mahadev
+      - RAZORPAY_KEY_ID=rzp_live_xxx
+      - RAZORPAY_KEY_SECRET=your_secret
+      - PAYMENT_MIN_ADVANCE_PERCENT=20
+      - PHOTO_UPLOAD_DIR=/var/geotrip/photos
+    volumes:                                         # fixed — was mis-indented under environment
+      - photo-storage:/var/geotrip/photos:rw
+    expose:
+      - "8040"
+    networks:
+      - geotrip-net
+      - geotrip-network
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 1
+
+  # ── Dozzle ────────────────────────────────────────────────────────────────────
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: geotrip-dozzle
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./dozzle/users.yml:/data/users.yml:ro
+    environment:
+      - DOZZLE_BASE=/dozzle
+      - DOZZLE_AUTH_PROVIDER=simple
+      - DOZZLE_LEVEL=info
+    expose:
+      - "8080"
+    networks:
+      - geotrip-net
+    restart: unless-stopped
+    mem_limit: 32m
+
+  # ── Netdata ───────────────────────────────────────────────────────────────────
+  netdata:
+    image: netdata/netdata:stable
+    container_name: geotrip-netdata
+    hostname: geogotravel.com
+    cap_add:
+      - SYS_PTRACE
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /etc/passwd:/host/etc/passwd:ro
+      - /etc/group:/host/etc/group:ro
+      - /etc/os-release:/host/etc/os-release:ro
+      - netdata-config:/etc/netdata
+      - netdata-lib:/var/lib/netdata
+      - netdata-cache:/var/cache/netdata
+    expose:
+      - "19999"
+    networks:
+      - geotrip-net
+    restart: unless-stopped
+    mem_limit: 256m
+
+volumes:
+  photo-storage:
+  netdata-config:
+  netdata-lib:
+  netdata-cache:                   # fixed — was missing
+
+networks:
+  geotrip-net:
+    driver: bridge
+  geotrip-network:
+    external: true                 # fixed — was missing, needed for MongoDB
+    name: geotrip-network

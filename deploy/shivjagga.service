@@ -1,7 +1,8 @@
-# Ubuntu: copy to /etc/systemd/system/shivjagga.service
-# then: sudo systemctl daemon-reload && sudo systemctl enable --now shivjagga
+# Copy to /etc/systemd/system/shivjagga.service
+# Then: sudo systemctl daemon-reload && sudo systemctl enable --now shivjagga
 #
-# Run only one of these. A second Node process on the same SQLite file will corrupt writes.
+# Stop the copy you started by hand before enabling this, or port 3010 will already be taken.
+# Run only one Node process. A second one on the same SQLite file can corrupt writes.
 
 [Unit]
 Description=Shivjagga API
@@ -9,10 +10,8 @@ After=network.target
 
 [Service]
 Type=simple
-User=www-data
-Group=www-data
-WorkingDirectory=/var/www/shivjagga
-EnvironmentFile=/var/www/shivjagga/.env
+WorkingDirectory=/root/coochbihar-shivjagya/coochbihar-shivjagga
+EnvironmentFile=/root/coochbihar-shivjagya/coochbihar-shivjagga/.env
 ExecStart=/usr/bin/node server/index.js
 Restart=on-failure
 RestartSec=3

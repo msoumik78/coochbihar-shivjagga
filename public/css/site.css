@@ -1,10 +1,10 @@
 :root {
-  --bg: #f3efe6;
+  --bg: #f4dfc4;
   --ink: #241c16;
   --muted: #6d6256;
   --accent: #6f2f2c;
-  --line: #ddd4c6;
-  --paper: #faf7f2;
+  --line: #e4cba6;
+  --paper: #fbf3e4;
   --serif: "Tiro Bangla", "Noto Serif Bengali", serif;
   --sans: "Noto Sans Bengali", sans-serif;
 }
@@ -13,11 +13,48 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at 50% 18%, #fbeed6 0%, #f4dfc4 46%, #e8c48a 100%);
   color: var(--ink);
   font-family: var(--serif);
   font-size: 1.12rem;
   line-height: 1.7;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  left: 50%;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: multiply;
+}
+
+body::before {
+  content: "";
+  top: 8%;
+  width: min(340px, 70vw);
+  height: min(460px, 90vw);
+  transform: translateX(-50%);
+  background: url("/img/lingam.svg") center / contain no-repeat;
+  opacity: 0.35;
+}
+
+body::after {
+  content: "ওম নমো শিবায়";
+  top: 42%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 8vw, 6rem);
+  color: var(--accent);
+  opacity: 0.28;
+  white-space: nowrap;
+}
+
+main,
+.hero {
+  position: relative;
+  z-index: 1;
 }
 
 a { color: inherit; }
@@ -31,7 +68,7 @@ a { color: inherit; }
   align-items: center;
   gap: 0.85rem;
   padding: 1.35rem 1.25rem 1rem;
-  background: rgba(243, 239, 230, 0.94);
+  background: rgba(244, 223, 196, 0.94);
   border-bottom: 1px solid var(--line);
   text-align: center;
 }

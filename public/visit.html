@@ -11,22 +11,28 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/">শিবযজ্ঞ বাড়ি কোচবিহার</a>
+    <a class="brand" href="/" data-i18n="brand">শিবযজ্ঞ বাড়ি কোচবিহার</a>
     <nav>
-      <a href="/">প্রথম পাতা</a>
-      <a href="/darshan">দর্শন</a>
-      <a href="/visit" aria-current="page">পরিদর্শন</a>
-      <a href="/history">ইতিহাস</a>
-      <a href="/donate">দান</a>
+      <a href="/" data-i18n="navHome">প্রথম পাতা</a>
+      <a href="/darshan" data-i18n="navDarshan">দর্শন</a>
+      <a href="/visit" aria-current="page" data-i18n="navVisit">পরিদর্শন</a>
+      <a href="/history" data-i18n="navHistory">ইতিহাস</a>
+      <a href="/donate" data-i18n="navDonate">দান</a>
     </nav>
   </header>
   <main class="wrap page visit">
-    <p class="om">দর্শন</p>
-    <h1>পরিদর্শন</h1>
-    <p class="copy" id="address"></p>
-    <p id="hours"></p>
-    <p id="map"></p>
+    <div class="info-card">
+      <p class="om" data-i18n="visitOm">দর্শন</p>
+      <h1 data-i18n="visitTitle">পরিদর্শন</h1>
+      <p class="copy" id="address"></p>
+      <p id="hours"></p>
+      <p id="map"></p>
+    </div>
   </main>
+  <footer class="site-footer">
+    <span data-i18n="brand">শিবযজ্ঞ বাড়ি কোচবিহার</span> · <a href="/" data-i18n="footerHome">প্রথম পাতা</a>
+  </footer>
+  <script type="module" src="/js/lang.js"></script>
   <script type="module" src="/js/visit.js"></script>
 </body>
 </html>

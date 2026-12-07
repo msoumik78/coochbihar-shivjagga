@@ -11,25 +11,30 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/">শিবযজ্ঞ বাড়ি কোচবিহার</a>
+    <a class="brand" href="/" data-i18n="brand">শিবযজ্ঞ বাড়ি কোচবিহার</a>
     <nav>
-      <a href="/" aria-current="page">প্রথম পাতা</a>
-      <a href="/darshan">দর্শন</a>
-      <a href="/visit">পরিদর্শন</a>
-      <a href="/history">ইতিহাস</a>
-      <a href="/donate">দান</a>
+      <a href="/" aria-current="page" data-i18n="navHome">প্রথম পাতা</a>
+      <a href="/darshan" data-i18n="navDarshan">দর্শন</a>
+      <a href="/visit" data-i18n="navVisit">পরিদর্শন</a>
+      <a href="/history" data-i18n="navHistory">ইতিহাস</a>
+      <a href="/donate" data-i18n="navDonate">দান</a>
     </nav>
   </header>
   <main class="wrap intro">
-    <h1>শিবযজ্ঞ বাড়ি</h1>
+    <p class="om" data-i18n="heroOm">ওম নমো শিবায়</p>
+    <h1 data-i18n="heroTitle">শিবযজ্ঞ বাড়ি</h1>
     <div class="lede copy" id="home-text"></div>
     <p class="yajna" id="yajna"></p>
     <div class="actions">
-      <a class="btn" href="/darshan">দর্শন</a>
-      <a class="btn btn-solid" href="/donate">দান</a>
+      <a class="btn" href="/darshan" data-i18n="btnDarshan">দর্শন</a>
+      <a class="btn btn-solid" href="/donate" data-i18n="btnDonate">দান</a>
     </div>
   </main>
   <figure class="hero" id="hero" hidden></figure>
+  <footer class="site-footer">
+    <span data-i18n="brand">শিবযজ্ঞ বাড়ি কোচবিহার</span> · <a href="/visit" data-i18n="footerVisit">পরিদর্শন ও সময়সূচী</a>
+  </footer>
+  <script type="module" src="/js/lang.js"></script>
   <script type="module" src="/js/home.js"></script>
 </body>
 </html>

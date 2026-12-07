@@ -11,20 +11,26 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/">শিবযজ্ঞ বাড়ি কোচবিহার</a>
+    <a class="brand" href="/" data-i18n="brand">শিবযজ্ঞ বাড়ি কোচবিহার</a>
     <nav>
-      <a href="/">প্রথম পাতা</a>
-      <a href="/darshan">দর্শন</a>
-      <a href="/visit">পরিদর্শন</a>
-      <a href="/history">ইতিহাস</a>
-      <a href="/donate" aria-current="page">দান</a>
+      <a href="/" data-i18n="navHome">প্রথম পাতা</a>
+      <a href="/darshan" data-i18n="navDarshan">দর্শন</a>
+      <a href="/visit" data-i18n="navVisit">পরিদর্শন</a>
+      <a href="/history" data-i18n="navHistory">ইতিহাস</a>
+      <a href="/donate" aria-current="page" data-i18n="navDonate">দান</a>
     </nav>
   </header>
   <main class="wrap page visit">
-    <p class="om">দান</p>
-    <h1>দান</h1>
-    <p class="soon">শীঘ্রই আসছে</p>
-    <p>রেজারপে অ্যাকাউন্ট তৈরি হলে এখান থেকে দান করা যাবে।</p>
+    <div class="info-card">
+      <p class="om" data-i18n="donateOm">দান</p>
+      <h1 data-i18n="donateTitle">দান</h1>
+      <p class="soon" data-i18n="donateSoon">শীঘ্রই আসছে</p>
+      <p data-i18n="donateDesc">রেজারপে অ্যাকাউন্ট তৈরি হলে এখান থেকে দান করা যাবে।</p>
+    </div>
   </main>
+  <footer class="site-footer">
+    <span data-i18n="brand">শিবযজ্ঞ বাড়ি কোচবিহার</span> · <a href="/visit" data-i18n="footerVisit">পরিদর্শন ও সময়সূচী</a>
+  </footer>
+  <script type="module" src="/js/lang.js"></script>
 </body>
 </html>
